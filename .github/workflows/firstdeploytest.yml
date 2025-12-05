@@ -1,16 +1,19 @@
-name: terraform-rg-simple
+
+name: branch_terraform-rg-simple
 
 on:
-  workflow_dispatch: {}        # Manuell trigger
+  push:
+    branches:
+      - main      # Trigger only on main branch
+  workflow_dispatch: {}  # Allow manual trigger
 
 permissions:
-  id-token: write
-  contents: read
+  id-token: write   # Required for OIDC token exchange
+  contents: read    # Required for checkout
 
 jobs:
   apply:
     runs-on: ubuntu-latest
-    environment: test
 
     steps:
       - name: Checkout
@@ -20,6 +23,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.x
+          terraform_wrapper: false
 
       - name: Azure login (OIDC)
         uses: azure/login@v2
@@ -27,6 +31,18 @@ jobs:
           client-id:       ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id:       ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Set and show subscription (CLI)
+        run: |
+          az account set --subscription ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          az account show --output table
+
+      - name: List TF files (debug)
+        working-directory: ./Project1_githubactions_run
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 1 -type f -name "*.tf" -print
 
       - name: Terraform Init
         working-directory: ./Project1_githubactions_run
