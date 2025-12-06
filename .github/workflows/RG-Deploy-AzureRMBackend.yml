@@ -10,7 +10,7 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    environment: dev
+    environment: test
     env:
       # Oppdater disse to stiene til din repo-struktur
       WORKDIR: "./Project1_githubactions_run"
