@@ -10,6 +10,6 @@ terraform {
 
 
 resource "azurerm_resource_group" "rg-sa2" {
-  name     = "sasexample-resources2"
-  location = "West Europe"
+  name     = "var.rgname"
+  location = "var.location"
 }

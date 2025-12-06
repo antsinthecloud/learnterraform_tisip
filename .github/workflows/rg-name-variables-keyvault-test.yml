@@ -1,0 +1,60 @@
+
+name: rg-name-variables-keyvault-test
+
+on:
+  workflow_dispatch: {}  # Allow manual trigger
+
+permissions:
+  id-token: write   # Required for OIDC token exchange
+  contents: read    # Required for checkout
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.x
+          terraform_wrapper: false
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id:       ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id:       ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          enable-AzPSSession: false    
+      - name: Set and show subscription (CLI)
+        run: |
+          az account set --subscription ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          az account show --output table
+
+      - name: List TF files (debug)
+        working-directory: ./Project1_githubactions_run
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 1 -type f -name "*.tf" -print
+
+      - name: Terraform Init
+        working-directory: ./Project1_githubactions_run
+        run: terraform init -input=false
+
+      - name: Terraform Validate
+        working-directory: ./Project1_githubactions_run
+        run: terraform validate
+
+      - name: Terraform Plan (hardcoded vars)
+        working-directory: ./Project1_githubactions_run
+        run: terraform plan
+
+      - name: Terraform Apply (only on main)
+        if: github.ref == 'refs/heads/main'
+        working-directory: ./Project1_githubactions_run
+        run: terraform apply -auto-approve
