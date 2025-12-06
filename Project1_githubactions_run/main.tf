@@ -9,7 +9,7 @@ terraform {
 
 
 
-resource "azurerm_resource_group" "rg-sa2" {
+resource "azurerm_resource_group" "rg-sa3" {
   name     = "var.rgname"
-  location = "var.location"
+  location = "var.location2"
 }
