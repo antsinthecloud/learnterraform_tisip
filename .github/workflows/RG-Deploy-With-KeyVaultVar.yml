@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: test
     env:
-      WORKDIR: "/Project1_githubactions_run"  # <-- endre ved behov
+      WORKDIR: "./Project1_githubactions_run"  # <-- endre ved behov
     steps:
       - name: Checkout
         uses: actions/checkout@v4
