@@ -24,6 +24,4 @@ container_name = "sastfstate1980"
 resource_group_name = "rg-terraform-backend-sas-b"
 storage_account_name = "sasstatebackend19831611b"
 use_azuread_auth     = true
-use_cli              = true
-
 
