@@ -25,16 +25,6 @@ variable "location" {
   default     = "NorwayEast"
 }
 
-variable "rg_name" {
-  type        = string
-  description = "Navn på Resource Group"
-}
-
-variable "location2" {
-  type        = string
-  description = "az region"
-}
-
 variable "instance" {
   description = "Deployment instance identifier"
   type        = string

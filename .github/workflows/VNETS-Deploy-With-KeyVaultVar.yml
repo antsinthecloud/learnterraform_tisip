@@ -38,18 +38,6 @@ jobs:
             echo "ARM_SUBSCRIPTION_ID=${{ secrets.AZURE_SUBSCRIPTION_ID }}"
           } >> "$GITHUB_ENV"
 
-      - name: Load vars from Key Vault → TF_VAR_*
-        env:
-          KV: ${{ secrets.KEYVAULT_NAME }}
-        run: |
-          set -euo pipefail
-          RG_NAME=$(az keyvault secret show --vault-name "$KV" --name rgname --query value -o tsv)
-          LOCATION=$(az keyvault secret show --vault-name "$KV" --name location2 --query value -o tsv)
-          {
-            echo "TF_VAR_rg_name=$RG_NAME"
-            echo "TF_VAR_location=$LOCATION"
-          } >> "$GITHUB_ENV"
-
       - name: Terraform Init
         working-directory: ${{ env.WORKDIR }}
         run: terraform init -input=false
