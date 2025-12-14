@@ -44,9 +44,9 @@ jobs:
 
       - name: Terraform Plan
         working-directory: ${{ env.WORKDIR }}
-        run: terraform plan -input=false
+        run: terraform plan -var-file="${{ env.WORKDIR }}/vnets.tfvars" -input=false
 
       - name: Terraform Apply (only on main)
         if: github.ref == 'refs/heads/main'
         working-directory: ${{ env.WORKDIR }}
-        run: terraform apply -auto-approve -var-file="vnets.tfvars" -input=false 
+        run: terraform apply -auto-approve -var-file="${{ env.WORKDIR }}/vnets.tfvars" -input=false
