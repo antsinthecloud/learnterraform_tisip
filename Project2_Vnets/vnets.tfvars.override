@@ -3,9 +3,9 @@
 subscription_id = "7a3c6854-0fe1-42eb-b5b9-800af1e53d70"
 location        = "NorwayEast"
 instance        = "01"
-environment     = "Kunde 1"
+environment     = "Kunde 2"
 owner           = "IT driftselskap AS"
-costcenter      = "1234"
+costcenter      = "1266"
 project         = "Vnet i Azure med gjenbrukbar code ved bruk av module"
 
 // Define as many VNets as you need below. Each VNet can contain many subnets.

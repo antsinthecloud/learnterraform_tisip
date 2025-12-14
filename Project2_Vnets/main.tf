@@ -7,13 +7,6 @@ resource "azurerm_resource_group" "network" {
   tags     = local.tags
 }
 
-# Variant A (anbefalt): rg_name + location
-resource "azurerm_resource_group" "rg_sa6" {
-  name     = var.rg_name
-  location = var.location2
-}
-
-
 
 
 # -----------------------
