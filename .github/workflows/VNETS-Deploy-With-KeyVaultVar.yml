@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: test
     env:
-      WORKDIR: "./Project1_githubactions_run"  # <-- endre ved behov
+      WORKDIR: "./Project2_Vnets"  # <-- endre ved behov
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -61,4 +61,4 @@ jobs:
       - name: Terraform Apply (only on main)
         if: github.ref == 'refs/heads/main'
         working-directory: ${{ env.WORKDIR }}
-        run: terraform apply -auto-approve -input=false
+        run: terraform apply -auto-approve -var-file="vnets.tfvars" -input=false 
