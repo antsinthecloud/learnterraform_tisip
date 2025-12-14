@@ -4,7 +4,7 @@ variable "rg_name" {
   description = "Navn på Resource Group"
 }
 
-variable "location" {
+variable "location2" {
   type        = string
   description = "az region"
 }
