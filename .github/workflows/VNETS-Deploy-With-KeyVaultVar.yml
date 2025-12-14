@@ -1,4 +1,4 @@
-name: terraform-rg-kv
+name: VNets-kv
 
 on:
   workflow_dispatch: {}  # manuell trigger i starten
