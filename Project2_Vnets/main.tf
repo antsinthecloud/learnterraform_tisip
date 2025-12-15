@@ -7,6 +7,11 @@ resource "azurerm_resource_group" "network" {
   tags     = local.tags
 }
 
+# Create Resource Group
+resource "azurerm_resource_group" "rg_eksamen" {
+  name     = "Saseksamentest"
+  location = var.location
+}
 
 
 # -----------------------
